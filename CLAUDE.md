@@ -155,6 +155,9 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   macht beides und rendert per Headless-Edge (`msedge.exe --headless=new --screenshot`). Screenshot mit dem Read-Tool ansehen.
 - Edge rendert mindestens ~500 px breit (kleiner = rechts abgeschnitten, auch die Kopfzeile) → 520 px nehmen.
   Ohne `--virtual-time-budget` fehlen die Webfonts (leere Seite). Mit Anker-URL (`#…`) bleibt der Screenshot oft leer.
+- Rezeptfotos fehlen im Screenshot immer (Edge rendert das gespeicherte HTML ohne Login-Cookie, `/rezepte/{slug}/bild`
+  braucht Anmeldung) – Fotos stattdessen per curl mit Cookie-Jar prüfen (HTTP 200, `image/jpeg`).
+- Dunkles Design prüfen: Admin-Account kurz auf `theme = mocha` setzen (Konto-Seite), danach zurückstellen.
 - Für die Prüfung nötige Daten beim Admin-Account anlegen (Name/Notiz „Claude-Test“), IDs notieren und danach
   gezielt per `php artisan tinker --execute=…` löschen; immer mit `where('user_id', $admin->id)->whereKey([...])`.
 - Echte Daten anderer Accounts (z. B. Trainings von „marian“) nie anfassen, auch nicht zum Aufräumen.

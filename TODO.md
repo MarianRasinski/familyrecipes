@@ -9,10 +9,23 @@ zeigen ihren Rechenweg.
 
 **Stand:** Grundversion fertig (Nährwerte, Profil & Tagesbudget, „Mein Plan“, Dashboard „Mein Tag“, Rezeptfilter,
 Portionen umrechnen) plus Training (Trainingsplan, Protokoll mit Verlauf, Übungsbilder, Muskelkarte).
-Alles committet und nach `origin/master` gepusht, 303 Tests grün, Pint sauber, Klassen-Check ohne Funde.
-Alle Migrationen bis `2026_11_08_000007` sind auf der lokalen DB ausgeführt. Testdaten von Claude sind gelöscht.
+Am 27.11.2026 das Original (tianvay/familyrecipes) übernommen: wählbares Design (Papier hell / Catppuccin Mocha
+dunkel / automatisch), gleichzeitige Zubereitungsschritte im Kochmodus, alle Familienrezepte im `RecipeSeeder`.
+Fork-Seiten dabei auf Theme-Farben umgestellt (`bg-surface`, `text-on-accent`). Die 18 fehlenden Seeder-Rezepte sind
+in der lokalen DB (jetzt 28 Rezepte); Sicherung davor: `storage/app/backups/vor-seeder-2026-11-27.sql` (nicht im Git).
+Alles committet und nach `origin/master` gepusht, 318 Tests grün, Pint sauber, Klassen-Check ohne Funde.
+Alle Migrationen bis `2026_11_27_000001` sind auf der lokalen DB ausgeführt. Testdaten von Claude sind gelöscht.
+
+**Original später erneut übernehmen:** `git fetch upstream` → `git merge upstream/master` (Remote `upstream` ist
+eingerichtet), danach Klassen-Check, Tests, `php artisan migrate --force`; neue Seeder-Rezepte mit
+`php artisan db:seed --class=RecipeSeeder --force` einspielen (überspringt vorhandene Titel; vorher DB sichern).
+Der Build `public/build` kommt aus dem Original – der Fork ändert `resources/css|js` bisher nicht, daher keine Konflikte.
 
 **Offen beim Nutzer:**
+- Dunkles Design auf den Fork-Seiten (Mein Plan, Training, Protokoll, Profil, Nährwerte) ansehen – bisher nur
+  die hellen Seiten per Screenshot geprüft.
+- Die 18 neuen Rezepte haben noch keine Lebensmittel-Zuordnung (→ „Nährwerte prüfen“). „Essen bestellen“ ist im
+  Original ein Platzhalter für den Essensplan, kein echtes Rezept – behalten oder löschen.
 - Rezepte unter „Nährwerte prüfen“ (`/naehrwerte`) Lebensmitteln zuordnen – bisher haben nur wenige Rezepte
   Nährwerte, daher findet „High Protein“/„Low Carb“ kaum etwas und „Mein Plan“ zeigt oft „ohne Nährwerte“.
 - Auf echten iPhones/iPads testen (bisher nur Headless-Edge-Screenshots bei 520 px): Mein Plan, Training,
@@ -63,6 +76,8 @@ Größere Brocken mit Build (neues JS): Pausen-Timer im Protokoll, Drag & Drop i
       (`config/exercise_illustrations.php`), Körper vorne/hinten mit Haupt-/Nebenmuskulatur
       (`config/muscle_map.php`), auf der Übungsseite und als Belastungsübersicht je Einheit.
 - [x] **Prüfwerkzeuge:** `scripts/dev/check-tailwind-classes.py`, `scripts/dev/screenshot.sh`.
+- [x] **Original übernommen (27.11.2026):** Design wählbar (Catppuccin Mocha), gleichzeitige Schritte,
+      Familienrezepte im Seeder; Fork-Seiten auf Theme-Farben, 18 Rezepte in die lokale DB eingespielt.
 
 ## Offen – Ernährung & Planung
 
