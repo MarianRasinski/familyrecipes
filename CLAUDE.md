@@ -129,7 +129,7 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   `<x-exercise-illustration :exercise>` (Strichfiguren aus `config/exercise_illustrations.php`, Schlüssel = Slug;
   fehlende hintere Gliedmaßen werden 2 px versetzt ergänzt, `null` = weglassen). Tests prüfen, dass jede Übung und
   jede Muskelgruppe aus `ganzkoerper.json` abgedeckt ist → neue Übungen dort ergänzen.
-- 3D-Übungsanimationen (alle 21 Übungen): Daten in `config/exercise_animations.php` (Haltungen je Gelenk in Grad inkl.
+- 3D-Übungsanimationen (alle 23 Übungen): Daten in `config/exercise_animations.php` (Haltungen je Gelenk in Grad inkl.
   `wrist_*`, `extends`, `anchor`, `timeline` = [Haltung, Sek. hin, Sek. halten, Beschriftung], `props`, `scene`
   mat/rower, Kamera-Richtung; Aufbau im Dateikopf), geprüft/aufgelöst von `Support/Training/ExerciseAnimation`
   (`JOINTS` muss zu `JOINTS` im JS passen – Test prüft das; Test verlangt eine Animation je Katalogübung).
@@ -137,6 +137,8 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   Haltezeit 0 in der `timeline` = kein Halt: aufeinanderfolgende Bewegungen bilden einen Lauf, der nur an dessen Anfang/
   Ende abbremst (Kreise wie `kettlebell-halo`, 16 Haltungen per IK aus einem Scratch-Skript; Lauf nicht über das
   Schleifenende legen – letzter Eintrag = erste Haltung). Strichfigur-Gerät `kb-up` = Kettlebell kopfüber.
+  Beidhändig (Trizeps Curls): Glocke an `wrist_r` mit `offset` [0, 0, -0.05], linker Arm gespiegelt (x/y negiert),
+  `wrist_r` = Transponierte der Unterarm-Weltdrehung → Glocke hängt immer, Griff quer.
   Haltungen ohne Browser nachrechnen: `python scripts/dev/animation-poses.py <slug>` (Maße = `BODY` im JS). `<x-exercise-animation>`
   gibt Container (`data-exercise-animation` = JSON) + `<x-exercise-illustration>` als Fallback aus, ohne Daten nur das SVG.
   Renderer `public/js/exercise-animation.js` (ES-Modul **außerhalb von Vite**, importiert `../vendor/three/three.module.js`;

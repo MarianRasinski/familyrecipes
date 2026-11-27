@@ -316,6 +316,70 @@ return [
         ],
     ],
 
+    'kettlebell-trizeps-curls-liegend' => [
+        // Haltungen per IK: Hände treffen sich mittig an den Griffhörnern, Oberarme bleiben fast senkrecht;
+        // wrist_r hält die Glocke immer hängend (Griff quer).
+        'camera' => ['direction' => [0.2, 0.45, 1]],
+        'scene' => 'mat',
+        'anchor' => ['root'],
+        'props' => [
+            ['type' => 'kettlebell', 'on' => 'wrist_r', 'offset' => [0, 0, -0.05]],
+        ],
+        'poses' => [
+            'up' => [
+                'root' => ['rot' => [0, 0, 90]],
+                'shoulder_r' => [-14, 13, 96], 'elbow_r' => [0, 0, 0], 'wrist_r' => [-15, -12, 174],
+                'shoulder_l' => [14, -13, 96], 'elbow_l' => [0, 0, 0],
+                'hip_r' => [0, 0, 45], 'knee_r' => [0, 0, -90], 'ankle_r' => [0, 0, -45],
+                'hip_l' => [0, 0, 45], 'knee_l' => [0, 0, -90], 'ankle_l' => [0, 0, -45],
+            ],
+            'mid' => [
+                'extends' => 'up',
+                'shoulder_r' => [-23, 4, 100], 'elbow_r' => [0, 0, 52], 'wrist_r' => [-22, -7, 118],
+                'shoulder_l' => [23, -4, 100], 'elbow_l' => [0, 0, 52],
+            ],
+            'down' => [
+                'extends' => 'up',
+                'shoulder_r' => [-19, 3, 116], 'elbow_r' => [0, 0, 77], 'wrist_r' => [-18, 7, 79],
+                'shoulder_l' => [19, -3, 116], 'elbow_l' => [0, 0, 77],
+            ],
+        ],
+        'timeline' => [
+            ['up', 1.0, 0.5, 'Glocke beidhändig über der Brust, Arme gestreckt'],
+            ['mid', 0.8, 0, 'Nur die Ellbogen beugen'],
+            ['down', 0.7, 0.3, 'Glocke hinter den Kopf absenken'],
+            ['mid', 0.6, 0, 'Arme wieder strecken'],
+        ],
+    ],
+
+    'kettlebell-overhead-trizeps-curls' => [
+        // Haltungen per IK wie oben, stehend: Ellbogen zeigen nach oben, Glocke sinkt hinter den Nacken.
+        'camera' => ['direction' => [0.5, 0.25, 1]],
+        'props' => [
+            ['type' => 'kettlebell', 'on' => 'wrist_r', 'offset' => [0, 0, -0.05]],
+        ],
+        'poses' => [
+            'top' => [
+                'shoulder_r' => [-14, 0, 176], 'elbow_r' => [0, 0, 1], 'wrist_r' => [-14, -1, -178],
+                'shoulder_l' => [14, 0, 176], 'elbow_l' => [0, 0, 1],
+            ],
+            'mid' => [
+                'shoulder_r' => [-13, -17, 164], 'elbow_r' => [0, 0, 68], 'wrist_r' => [-22, 0, 126],
+                'shoulder_l' => [13, 17, 164], 'elbow_l' => [0, 0, 68],
+            ],
+            'bottom' => [
+                'shoulder_r' => [-16, -24, 173], 'elbow_r' => [0, 0, 118], 'wrist_r' => [-17, 23, 69],
+                'shoulder_l' => [16, 24, 173], 'elbow_l' => [0, 0, 118],
+            ],
+        ],
+        'timeline' => [
+            ['top', 1.0, 0.5, 'Glocke beidhändig über dem Kopf, Arme gestreckt'],
+            ['mid', 0.8, 0, 'Ellbogen bleiben oben und eng am Kopf'],
+            ['bottom', 0.7, 0.3, 'Glocke hinter den Nacken absenken'],
+            ['mid', 0.6, 0, 'Arme wieder nach oben strecken'],
+        ],
+    ],
+
     'kurzhantel-bizepscurls' => [
         'props' => [
             ['type' => 'dumbbell', 'on' => 'wrist_r'],

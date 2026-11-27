@@ -22,6 +22,8 @@ Ebenfalls 27.11.: **3D-Animationen für alle 20 Übungen** (three.js fest unter 
 `config/exercise_animations.php`, Geräte + Rudergerät, SVG bleibt Fallback) – im eingebauten Browser (WebGL) jede
 Übung Haltung für Haltung, hell/dunkel und in Handygröße geprüft, 339 Tests grün.
 Danach (27.11.) **Kettlebell Halo** als 21. Übung ergänzt (Katalog, Bild, 3D), 340 Tests grün, Katalog lokal importiert.
+Zuletzt (27.11.) **Kettlebell Trizeps Curls liegend** und **Overhead Trizeps Curls** (beidhändig) als 22./23. Übung,
+im eingebauten Browser in Handygröße geprüft. Bekannt: der Knopf „Anhalten“ überdeckt bei Über-Kopf-Übungen den Kopf.
 **Offen beim Nutzer:** auf echtem iPhone/iPad ansehen (Flüssigkeit, Akku, ob die Bewegungen stimmen).
 
 **Original später erneut übernehmen:** `git fetch upstream` → `git merge upstream/master` (Remote `upstream` ist
@@ -89,6 +91,9 @@ Größere Brocken mit Build (neues JS): Pausen-Timer im Protokoll, Drag & Drop i
 - [x] **Kettlebell Halo (27.11.2026):** 21. Übung im Katalog (Glocke kopfüber um den Kopf, erst links-, dann
       rechtsherum), Strichfigur von vorne (`kb-up`), 3D-Animation mit per IK berechneten Haltungen (Hände bleiben an
       der Glocke); Haltezeit 0 in der Timeline = fließender Lauf ohne Stopp. „je Richtung“ zählt als pro Seite.
+- [x] **Trizeps Curls (27.11.2026):** „Kettlebell Trizeps Curls liegend“ (Skull Crusher auf der Matte) und
+      „Kettlebell Overhead Trizeps Curls“ (stehend), beide beidhändig an den Griffhörnern; Strichfiguren und
+      3D-Haltungen per IK (Hände treffen sich mittig, `wrist_r` hält die Glocke hängend).
 - [x] **Prüfwerkzeuge:** `scripts/dev/check-tailwind-classes.py`, `scripts/dev/screenshot.sh`.
 - [x] **Original übernommen (27.11.2026):** Design wählbar (Catppuccin Mocha), gleichzeitige Schritte,
       Familienrezepte im Seeder; Fork-Seiten auf Theme-Farben, 18 Rezepte in die lokale DB eingespielt.

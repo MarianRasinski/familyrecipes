@@ -85,7 +85,7 @@ class ImportExercisesTest extends TestCase
     {
         $this->artisan('exercises:import')->assertSuccessful();
 
-        $this->assertSame(21, Exercise::count());
+        $this->assertSame(23, Exercise::count());
         $this->assertSame(
             ['Kettlebell', 'Kurzhanteln', 'Liegestützgriffe', 'Rudermaschine', 'Yogamatte'],
             Equipment::orderBy('name')->pluck('name')->all(),

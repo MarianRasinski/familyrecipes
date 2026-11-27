@@ -408,6 +408,43 @@
       "saetze": 3,
       "wiederholungen": "5 je Richtung",
       "beschreibung": "Kettlebell kopfüber an den Griffhörnern halten und eng um den Kopf kreisen lassen – erst von links nach rechts, dann von rechts nach links. Rumpf fest, Hüfte und Kopf bleiben ruhig."
+    },
+    {
+      "id": 22,
+      "name": "Kettlebell Trizeps Curls liegend",
+      "geraet": [
+        "Kettlebell",
+        "Yogamatte"
+      ],
+      "muskelgruppen_haupt": [
+        "Trizeps"
+      ],
+      "muskelgruppen_neben": [
+        "Unterarme",
+        "Bauch"
+      ],
+      "schwierigkeit": "Anfänger",
+      "saetze": 3,
+      "wiederholungen": "10-12",
+      "beschreibung": "Auf dem Rücken liegen, Kettlebell beidhändig an den Griffhörnern über der Brust halten. Oberarme bleiben fast senkrecht, nur die Ellbogen beugen und die Glocke kontrolliert hinter den Kopf absenken, dann wieder strecken."
+    },
+    {
+      "id": 23,
+      "name": "Kettlebell Overhead Trizeps Curls",
+      "geraet": [
+        "Kettlebell"
+      ],
+      "muskelgruppen_haupt": [
+        "Trizeps"
+      ],
+      "muskelgruppen_neben": [
+        "Schultern",
+        "Bauch"
+      ],
+      "schwierigkeit": "Mittel",
+      "saetze": 3,
+      "wiederholungen": "10-12",
+      "beschreibung": "Aufrecht stehen und die Kettlebell beidhändig an den Griffhörnern über dem Kopf halten. Ellbogen zeigen nach oben und bleiben eng am Kopf, die Glocke langsam hinter den Nacken absenken und wieder nach oben strecken. Rumpf fest, kein Hohlkreuz."
     }
   ]
 }

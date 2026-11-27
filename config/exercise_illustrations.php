@@ -75,6 +75,16 @@ return [
             'e1' => [62, 34], 'w1' => [53, 19], 'e2' => [41, 31], 'w2' => [46, 18], 'props' => [['kb-up', 49, 17]], 'label' => 'Rechts vorbei'],
     ],
 
+    'kettlebell-trizeps-curls-liegend' => [
+        [...$lying, 'e1' => [29, 73], 'w1' => [28, 58], 'scene' => 'mat', 'props' => [['kb', 28, 58]], 'label' => 'Arme gestreckt'],
+        [...$lying, 'e1' => [26, 71], 'w1' => [11, 77], 'scene' => 'mat', 'props' => [['kb', 11, 77]], 'label' => 'Hinter den Kopf'],
+    ],
+
+    'kettlebell-overhead-trizeps-curls' => [
+        [...$standing, 'e1' => [61, 9], 'w1' => [62, -9], 'props' => [['kb', 62, -9]], 'label' => 'Über Kopf gestreckt'],
+        [...$standing, 'e1' => [62, 10], 'w1' => [48, 18], 'props' => [['kb', 48, 18]], 'label' => 'Hinter den Nacken'],
+    ],
+
     'kurzhantel-bizepscurls' => [
         [...$standing, 'e1' => [61, 42], 'w1' => [63, 58], 'props' => [['db', 63, 58]]],
         [...$standing, 'e1' => [61, 42], 'w1' => [70, 30], 'props' => [['db', 70, 30]]],
