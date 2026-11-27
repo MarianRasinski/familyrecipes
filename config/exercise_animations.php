@@ -29,7 +29,8 @@
  *   'poses'    => benannte Haltungen; 'extends' => 'andere' übernimmt deren Gelenke und überschreibt einzelne.
  *   'timeline' => Schleife aus [Haltung, Sekunden hin, Sekunden halten, Beschriftung?]. Vom letzten Eintrag geht es
  *                 mit der Dauer des ersten zurück zum Anfang. Das Standbild (reduzierte Bewegung) ist der zweite
- *                 Eintrag, sonst der erste.
+ *                 Eintrag, sonst der erste. Haltezeit 0 = kein Halt: Bewegungen direkt hintereinander bilden einen Lauf,
+ *                 der nur an Anfang und Ende abbremst (Kreise, z. B. kettlebell-halo).
  *
  * Neue Haltungen nachrechnen (Bodenkontakt, Lage der Hände/Füße): `python scripts/dev/animation-poses.py <slug>`.
  */
@@ -250,6 +251,68 @@ return [
         'timeline' => [
             ['down', 1.4, 0.4, 'Ellbogen am Boden, Unterarm senkrecht'],
             ['up', 1.0, 0.5, 'Glocke senkrecht nach oben drücken'],
+        ],
+    ],
+
+    'kettlebell-halo' => [
+        // Haltungen per IK berechnet: Handmitte kreist um den Kopf (vorne vor dem Kinn, hinten eng am Nacken),
+        // Glocke kopfüber zwischen den Händen; Haltezeit 0 = fließender Kreis ohne Stopp.
+        'camera' => ['direction' => [0.5, 0.45, 1]],
+        'props' => [
+            ['type' => 'kettlebell', 'on' => 'wrist_r', 'offset' => [0, 0, -0.045]],
+        ],
+        'poses' => [
+            'front' => ['shoulder_r' => [-50, 0, 75], 'elbow_r' => [0, 0, 113], 'wrist_r' => [-50, 6, -5], 'shoulder_l' => [50, 0, 75], 'elbow_l' => [0, 0, 113]],
+            'left-22' => ['shoulder_r' => [-55, 6, 87], 'elbow_r' => [0, 0, 106], 'wrist_r' => [-54, 14, -3], 'shoulder_l' => [51, 12, 63], 'elbow_l' => [0, 0, 122]],
+            'left-45' => ['shoulder_r' => [-59, 11, 101], 'elbow_r' => [0, 0, 102], 'wrist_r' => [-56, 25, -4], 'shoulder_l' => [48, 25, 54], 'elbow_l' => [0, 0, 134]],
+            'left-67' => ['shoulder_r' => [-72, -14, 115], 'elbow_r' => [0, 0, 101], 'wrist_r' => [-70, 30, -26], 'shoulder_l' => [42, 46, 54], 'elbow_l' => [0, 0, 145]],
+            'left-90' => ['shoulder_r' => [-68, -14, 131], 'elbow_r' => [0, 0, 101], 'wrist_r' => [-61, 42, -36], 'shoulder_l' => [2, 73, 96], 'elbow_l' => [0, 0, 151]],
+            'left-112' => ['shoulder_r' => [112, -23, -55], 'elbow_r' => [0, 0, 103], 'wrist_r' => [-115, 36, -140], 'shoulder_l' => [-52, 66, 159], 'elbow_l' => [0, 0, 149]],
+            'left-135' => ['shoulder_r' => [112, -23, -68], 'elbow_r' => [0, 0, 109], 'wrist_r' => [-113, 30, -143], 'shoulder_l' => [-65, 58, -171], 'elbow_l' => [0, 0, 144]],
+            'left-157' => ['shoulder_r' => [96, -47, -92], 'elbow_r' => [0, 0, 118], 'wrist_r' => [-94, 21, -131], 'shoulder_l' => [-45, 53, -167], 'elbow_l' => [0, 0, 136]],
+            'back' => ['shoulder_r' => [59, -58, -138], 'elbow_r' => [0, 0, 127], 'wrist_r' => [-73, 15, -123], 'shoulder_l' => [-59, 58, -138], 'elbow_l' => [0, 0, 127]],
+            'right-157' => ['shoulder_r' => [45, -53, -167], 'elbow_r' => [0, 0, 136], 'wrist_r' => [-65, 7, -121], 'shoulder_l' => [-96, 47, -92], 'elbow_l' => [0, 0, 118]],
+            'right-135' => ['shoulder_r' => [65, -58, -171], 'elbow_r' => [0, 0, 144], 'wrist_r' => [-77, -5, -119], 'shoulder_l' => [-112, 23, -68], 'elbow_l' => [0, 0, 109]],
+            'right-112' => ['shoulder_r' => [52, -66, 159], 'elbow_r' => [0, 0, 149], 'wrist_r' => [-75, -16, -105], 'shoulder_l' => [-112, 23, -55], 'elbow_l' => [0, 0, 103]],
+            'right-90' => ['shoulder_r' => [-2, -73, 96], 'elbow_r' => [0, 0, 151], 'wrist_r' => [-72, -21, -83], 'shoulder_l' => [68, 14, 131], 'elbow_l' => [0, 0, 101]],
+            'right-67' => ['shoulder_r' => [-42, -46, 54], 'elbow_r' => [0, 0, 145], 'wrist_r' => [-58, -17, -47], 'shoulder_l' => [72, 14, 115], 'elbow_l' => [0, 0, 101]],
+            'right-45' => ['shoulder_r' => [-48, -25, 54], 'elbow_r' => [0, 0, 134], 'wrist_r' => [-52, -10, -25], 'shoulder_l' => [59, -11, 101], 'elbow_l' => [0, 0, 102]],
+            'right-22' => ['shoulder_r' => [-51, -12, 63], 'elbow_r' => [0, 0, 122], 'wrist_r' => [-52, -3, -12], 'shoulder_l' => [55, -6, 87], 'elbow_l' => [0, 0, 106]],
+        ],
+        'timeline' => [
+            ['front', 0.3, 0.6, 'Glocke kopfüber vor dem Kinn'],
+            ['left-22', 0.3, 0, 'Links am Kopf vorbei'],
+            ['left-45', 0.3, 0, 'Links am Kopf vorbei'],
+            ['left-67', 0.3, 0, 'Links am Kopf vorbei'],
+            ['left-90', 0.3, 0, 'Links am Kopf vorbei'],
+            ['left-112', 0.3, 0, 'Hinter dem Kopf nach rechts'],
+            ['left-135', 0.3, 0, 'Hinter dem Kopf nach rechts'],
+            ['left-157', 0.3, 0, 'Hinter dem Kopf nach rechts'],
+            ['back', 0.3, 0, 'Hinter dem Kopf nach rechts'],
+            ['right-157', 0.3, 0, 'Hinter dem Kopf nach rechts'],
+            ['right-135', 0.3, 0, 'Hinter dem Kopf nach rechts'],
+            ['right-112', 0.3, 0, 'Rechts zurück nach vorne'],
+            ['right-90', 0.3, 0, 'Rechts zurück nach vorne'],
+            ['right-67', 0.3, 0, 'Rechts zurück nach vorne'],
+            ['right-45', 0.3, 0, 'Rechts zurück nach vorne'],
+            ['right-22', 0.3, 0, 'Rechts zurück nach vorne'],
+            ['front', 0.3, 0.6, 'Richtungswechsel'],
+            ['right-22', 0.3, 0, 'Andersherum: rechts am Kopf vorbei'],
+            ['right-45', 0.3, 0, 'Andersherum: rechts am Kopf vorbei'],
+            ['right-67', 0.3, 0, 'Andersherum: rechts am Kopf vorbei'],
+            ['right-90', 0.3, 0, 'Andersherum: rechts am Kopf vorbei'],
+            ['right-112', 0.3, 0, 'Hinter dem Kopf nach links'],
+            ['right-135', 0.3, 0, 'Hinter dem Kopf nach links'],
+            ['right-157', 0.3, 0, 'Hinter dem Kopf nach links'],
+            ['back', 0.3, 0, 'Hinter dem Kopf nach links'],
+            ['left-157', 0.3, 0, 'Hinter dem Kopf nach links'],
+            ['left-135', 0.3, 0, 'Hinter dem Kopf nach links'],
+            ['left-112', 0.3, 0, 'Links zurück nach vorne'],
+            ['left-90', 0.3, 0, 'Links zurück nach vorne'],
+            ['left-67', 0.3, 0, 'Links zurück nach vorne'],
+            ['left-45', 0.3, 0, 'Links zurück nach vorne'],
+            ['left-22', 0.3, 0, 'Links zurück nach vorne'],
+            ['front', 0.3, 0, 'Links zurück nach vorne'],
         ],
     ],
 

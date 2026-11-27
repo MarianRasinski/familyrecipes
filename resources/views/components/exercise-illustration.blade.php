@@ -77,6 +77,9 @@
             $out .= match ($type) {
                 'kb' => sprintf('<path d="M%s %s Q%s %s %s %s" fill="none" stroke="var(--color-accent-dark)" stroke-width="2" />', $x - 3, $y + 3, $x, $y - 3, $x + 3, $y + 3)
                     .sprintf('<circle cx="%s" cy="%s" r="5" fill="var(--color-accent)" />', $x, $y + 7),
+                // Kettlebell kopfüber (Glocke über dem Griff, z. B. Halo)
+                'kb-up' => sprintf('<path d="M%s %s Q%s %s %s %s" fill="none" stroke="var(--color-accent-dark)" stroke-width="2" />', $x - 3, $y - 3, $x, $y + 3, $x + 3, $y - 3)
+                    .sprintf('<circle cx="%s" cy="%s" r="5" fill="var(--color-accent)" />', $x, $y - 7),
                 'db' => $line([$x - 5, $y], [$x + 5, $y], $soft, 2)
                     .sprintf('<rect x="%s" y="%s" width="3" height="8" rx="1" fill="var(--color-accent)" />', $x - 7, $y - 4)
                     .sprintf('<rect x="%s" y="%s" width="3" height="8" rx="1" fill="var(--color-accent)" />', $x + 4, $y - 4),

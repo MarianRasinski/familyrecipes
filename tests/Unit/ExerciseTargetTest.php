@@ -18,6 +18,7 @@ class ExerciseTargetTest extends TestCase
             'Spanne' => ['10-15', ExerciseMeasure::Reps, 10, 15, false],
             'Gedankenstrich' => ['8–12', ExerciseMeasure::Reps, 8, 12, false],
             'je Bein' => ['10 je Bein', ExerciseMeasure::Reps, 10, 10, true],
+            'je Richtung' => ['5 je Richtung', ExerciseMeasure::Reps, 5, 5, true],
             'je Seite mit Spanne' => ['10-12 je Seite', ExerciseMeasure::Reps, 10, 12, true],
             'insgesamt' => ['16-20 insgesamt', ExerciseMeasure::Reps, 16, 20, false],
             'Sekunden' => ['30-60 Sekunden', ExerciseMeasure::Duration, 30, 60, false],

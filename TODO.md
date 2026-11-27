@@ -21,6 +21,7 @@ Alle Migrationen bis `2026_11_27_000001` sind auf der lokalen DB ausgeführt. Te
 Ebenfalls 27.11.: **3D-Animationen für alle 20 Übungen** (three.js fest unter `public/vendor/three/`, Daten in
 `config/exercise_animations.php`, Geräte + Rudergerät, SVG bleibt Fallback) – im eingebauten Browser (WebGL) jede
 Übung Haltung für Haltung, hell/dunkel und in Handygröße geprüft, 339 Tests grün.
+Danach (27.11.) **Kettlebell Halo** als 21. Übung ergänzt (Katalog, Bild, 3D), 340 Tests grün, Katalog lokal importiert.
 **Offen beim Nutzer:** auf echtem iPhone/iPad ansehen (Flüssigkeit, Akku, ob die Bewegungen stimmen).
 
 **Original später erneut übernehmen:** `git fetch upstream` → `git merge upstream/master` (Remote `upstream` ist
@@ -79,12 +80,15 @@ Größere Brocken mit Build (neues JS): Pausen-Timer im Protokoll, Drag & Drop i
       (Abweichung pro Tag möglich).
 - [x] **Trainingsprotokoll:** Training starten (Gewicht vom letzten Mal vorausgefüllt), Sätze eintragen/abhaken,
       Sätze hinzufügen/entfernen, abschließen (→ Trainingstag), Protokoll-Übersicht, „Mein Verlauf“ mit Diagramm.
-- [x] **Übungsbilder & Muskelkarte:** Strichfiguren Start → Ende für alle 20 Übungen
+- [x] **Übungsbilder & Muskelkarte:** Strichfiguren Start → Ende für alle Übungen
       (`config/exercise_illustrations.php`), Körper vorne/hinten mit Haupt-/Nebenmuskulatur
       (`config/muscle_map.php`), auf der Übungsseite und als Belastungsübersicht je Einheit.
-- [x] **3D-Animationen (27.11.2026):** alle 20 Übungen als three.js-Schleife auf der Übungsseite (Prototyp Bird Dog,
+- [x] **3D-Animationen (27.11.2026):** alle Übungen als three.js-Schleife auf der Übungsseite (Prototyp Bird Dog,
       danach Rest), Bewegungsdaten in `config/exercise_animations.php`, Renderer `public/js/exercise-animation.js` mit
       Kettlebell/Kurzhantel/Griffen/Rudergerät, automatischem Bodenkontakt und Kameraausschnitt, SVG als Fallback.
+- [x] **Kettlebell Halo (27.11.2026):** 21. Übung im Katalog (Glocke kopfüber um den Kopf, erst links-, dann
+      rechtsherum), Strichfigur von vorne (`kb-up`), 3D-Animation mit per IK berechneten Haltungen (Hände bleiben an
+      der Glocke); Haltezeit 0 in der Timeline = fließender Lauf ohne Stopp. „je Richtung“ zählt als pro Seite.
 - [x] **Prüfwerkzeuge:** `scripts/dev/check-tailwind-classes.py`, `scripts/dev/screenshot.sh`.
 - [x] **Original übernommen (27.11.2026):** Design wählbar (Catppuccin Mocha), gleichzeitige Schritte,
       Familienrezepte im Seeder; Fork-Seiten auf Theme-Farben, 18 Rezepte in die lokale DB eingespielt.

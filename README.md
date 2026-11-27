@@ -313,8 +313,9 @@ Unter „Übungen“ (für alle Familienmitglieder lesbar) steht der Übungskata
 
 ### 3D-Animationen
 
-- Auf jeder Übungsseite läuft eine **3D-Schleife** (three.js) statt der Strichfiguren – für **alle 20 Übungen** des
+- Auf jeder Übungsseite läuft eine **3D-Schleife** (three.js) statt der Strichfiguren – für **alle 21 Übungen** des
   Katalogs, mit Geräten (Kettlebell, Kurzhanteln, Liegestützgriffe, Rudergerät mit Sitz und Kette) und Matte.
+  Kreisende Bewegungen (Kettlebell Halo) laufen flüssig ohne Stopp an den Zwischenpunkten.
   Unter dem Bild steht die aktuelle Phase („Hüfte strecken …“). Antippen (Bild oder Knopf) = **Anhalten/Abspielen**.
 - Schonend fürs Handy: läuft nur, solange die Animation sichtbar und der Tab im Vordergrund ist; bei „Bewegung
   reduzieren“ (iOS/macOS/Windows) erscheint ein Standbild, das man per Tipp starten kann. Farben kommen aus dem Design

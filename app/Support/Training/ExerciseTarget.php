@@ -12,7 +12,7 @@ use App\Support\Quantity;
  */
 final class ExerciseTarget
 {
-    private const SIDE_PATTERN = '/\s*\bje\s+(seite|bein|arm)\b/iu';
+    private const SIDE_PATTERN = '/\s*\bje\s+(seite|bein|arm|richtung)\b/iu';
 
     private const UNITS = [
         'sekunde' => 1, 'sekunden' => 1, 'sek' => 1, 's' => 1,

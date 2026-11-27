@@ -248,17 +248,45 @@ const toQuaternion = (degrees = [0, 0, 0]) => new Quaternion().setFromEuler(
     new Euler(...degrees.map((d) => MathUtils.degToRad(d)), 'XYZ'),
 );
 
-/** Schleife → Abschnitte (Bewegung bzw. Halten) mit Start- und Endzeit. */
+/**
+ * Schleife → Abschnitte (Bewegung bzw. Halten) mit Start- und Endzeit. Haltezeit 0 nach einer Bewegung = kein Halt:
+ * aufeinanderfolgende Bewegungen bilden einen Lauf (`run`), der nur am Anfang und Ende abbremst (z. B. Kreise).
+ */
 function compileTimeline(timeline) {
     const parts = [];
     let time = 0;
     timeline.forEach((step, i) => {
         const from = timeline[(i - 1 + timeline.length) % timeline.length].pose;
-        if (step.move > 0 && from !== step.pose) {
+        const moves = step.move > 0 && from !== step.pose;
+        if (moves) {
             parts.push({ from, to: step.pose, start: time, end: (time += step.move), label: step.label });
         }
-        parts.push({ from: step.pose, to: step.pose, start: time, end: (time += Math.max(step.hold, 0.001)), label: step.label, still: true });
+        if (!moves || step.hold > 0) {
+            parts.push({ from: step.pose, to: step.pose, start: time, end: (time += Math.max(step.hold, 0.001)), label: step.label, still: true });
+        }
     });
+
+    // Läufe = mindestens zwei Bewegungen direkt hintereinander; u0/u1 = Anteil am ganzen Lauf
+    let group = [];
+    const closeRun = () => {
+        if (group.length > 1) {
+            const run = { start: group[0].start, end: group[group.length - 1].end, parts: group };
+            for (const p of group) {
+                p.run = run;
+                p.u0 = (p.start - run.start) / (run.end - run.start);
+                p.u1 = (p.end - run.start) / (run.end - run.start);
+            }
+        }
+        group = [];
+    };
+    for (const part of parts) {
+        if (part.still) {
+            closeRun();
+        } else {
+            group.push(part);
+        }
+    }
+    closeRun();
 
     return { parts, duration: time };
 }
@@ -523,8 +551,18 @@ class ExerciseAnimation {
     update(delta) {
         const { parts, duration } = this.timeline;
         this.time = (this.time + delta) % duration;
-        const part = parts.find((p) => this.time < p.end) ?? parts[parts.length - 1];
-        const t = part.still ? 1 : ease((this.time - part.start) / (part.end - part.start));
+        let part = parts.find((p) => this.time < p.end) ?? parts[parts.length - 1];
+        let t;
+        if (part.still) {
+            t = 1;
+        } else if (part.run) {
+            const { run } = part;
+            const u = ease((this.time - run.start) / (run.end - run.start));
+            part = run.parts.find((p) => u <= p.u1) ?? run.parts[run.parts.length - 1];
+            t = (u - part.u0) / (part.u1 - part.u0);
+        } else {
+            t = ease((this.time - part.start) / (part.end - part.start));
+        }
         const from = this.poses[part.from];
         const to = this.poses[part.to];
 

@@ -13,7 +13,7 @@
 |   e1/w1 = Ellbogen/Hand vorne, k1/a1/t1 = Knie/Knöchel/Zehen vorne
 |   e2/w2, k2/a2/t2 = hinterer Arm/hinteres Bein (heller); fehlen sie, liegen sie knapp hinter den vorderen
 |   front = true: Ansicht von vorne (Arme/Beine links und rechts statt vorne/hinten)
-|   props: [['kb', x, y]] Kettlebell (Griff bei x/y), ['db', x, y] Kurzhantel, ['handles', x] Liegestützgriff
+|   props: [['kb', x, y]] Kettlebell (Griff bei x/y; 'kb-up' = kopfüber), ['db', x, y] Kurzhantel, ['handles', x] Liegestützgriff
 |   scene: 'mat' (Matte) oder 'rower' (Rudergerät)
 |   label: Beschriftung unter dem Bild (Standard: Start/Ende)
 |
@@ -65,6 +65,14 @@ return [
     'kettlebell-floor-press' => [
         [...$lying, 'e1' => [38, 91], 'w1' => [38, 76], 'scene' => 'mat', 'props' => [['kb', 38, 76]]],
         [...$lying, 'e1' => [31, 73], 'w1' => [32, 58], 'scene' => 'mat', 'props' => [['kb', 32, 58]]],
+    ],
+
+    // Ansicht von vorne: Figur schaut zum Betrachter, ihre linke Seite ist im Bild rechts
+    'kettlebell-halo' => [
+        [...$standing, 'front' => true, 'k1' => [64, 75], 'a1' => [65, 93], 't1' => [69, 93], 'k2' => [56, 75], 'a2' => [55, 93], 't2' => [51, 93],
+            'e1' => [79, 31], 'w1' => [74, 18], 'e2' => [58, 34], 'w2' => [67, 19], 'props' => [['kb-up', 71, 17]], 'label' => 'Links vorbei'],
+        [...$standing, 'front' => true, 'k1' => [64, 75], 'a1' => [65, 93], 't1' => [69, 93], 'k2' => [56, 75], 'a2' => [55, 93], 't2' => [51, 93],
+            'e1' => [62, 34], 'w1' => [53, 19], 'e2' => [41, 31], 'w2' => [46, 18], 'props' => [['kb-up', 49, 17]], 'label' => 'Rechts vorbei'],
     ],
 
     'kurzhantel-bizepscurls' => [

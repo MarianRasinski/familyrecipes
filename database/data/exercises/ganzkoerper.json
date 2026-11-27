@@ -389,6 +389,25 @@
       "saetze": 3,
       "wiederholungen": "10 je Seite",
       "beschreibung": "Auf dem Rücken liegen und diagonal Arm und Bein kontrolliert absenken, während der untere Rücken stabil bleibt."
+    },
+    {
+      "id": 21,
+      "name": "Kettlebell Halo",
+      "geraet": [
+        "Kettlebell"
+      ],
+      "muskelgruppen_haupt": [
+        "Schultern"
+      ],
+      "muskelgruppen_neben": [
+        "Trizeps",
+        "Oberer Rücken",
+        "Bauch"
+      ],
+      "schwierigkeit": "Anfänger",
+      "saetze": 3,
+      "wiederholungen": "5 je Richtung",
+      "beschreibung": "Kettlebell kopfüber an den Griffhörnern halten und eng um den Kopf kreisen lassen – erst von links nach rechts, dann von rechts nach links. Rumpf fest, Hüfte und Kopf bleiben ruhig."
     }
   ]
 }
