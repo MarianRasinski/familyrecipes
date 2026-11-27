@@ -25,6 +25,9 @@ Danach (27.11.) **Kettlebell Halo** als 21. Übung ergänzt (Katalog, Bild, 3D),
 Zuletzt (27.11.) **Kettlebell Trizeps Curls liegend** und **Overhead Trizeps Curls** (beidhändig) als 22./23. Übung,
 im eingebauten Browser in Handygröße geprüft. Knopf „Anhalten“ steht jetzt unter dem Bild neben der Phase (verdeckte
 vorher bei Über-Kopf-Übungen den Kopf).
+Danach (27.11.) aus dem Original **Einkaufsliste: Einkaufstage frei wählbar** übernommen (Merge ohne Konflikte,
+„Von“/„Bis einschließlich“ bis Sonntag der nächsten Woche, `?von=…&bis=…`), 344 Tests grün. Quelle bleibt der
+Familien-Essensplan; persönliche Pläne → „Einkaufsliste 2.0“.
 **Offen beim Nutzer:** auf echtem iPhone/iPad ansehen (Flüssigkeit, Akku, ob die Bewegungen stimmen).
 
 **Original später erneut übernehmen:** `git fetch upstream` → `git merge upstream/master` (Remote `upstream` ist

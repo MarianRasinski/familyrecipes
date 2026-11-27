@@ -84,7 +84,8 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   `SaveMealPlan`, `ImportRecipeFromUrl`, `ImportExercises`, `ImportFoods`, `SaveIngredientNutrition`, `SaveBodyProfile`,
   `AddPlannedMeal`, `ToggleTrainingDay`, `Training/*`.
 - `app/Support/` – Domänenlogik: `Week` (ISO-Woche, Route-Binding `{week}` = `2026-W43`),
-  `WishList` (Wunsch offen bis im Plan; „erfüllt“ wird berechnet), `ShoppingList`/`ShoppingListItem`/
+  `WishList` (Wunsch offen bis im Plan; „erfüllt“ wird berechnet), `ShoppingList` (`forDays($von, $bis)`,
+  wählbar `selectableDays()` = heute bis Sonntag der nächsten Woche, Route `?von=&bis=`)/`ShoppingListItem`/
   `Quantity` (Mengen addieren), `CookingSteps` (Zutaten/Timer je Schritt), `LastEaten`,
   `RecipeImport/` (`JsonLdRecipeParser`, `IngredientLineParser`, `UrlGuard` gegen Heimnetz-Abrufe),
   `Training/ExerciseTarget` (Zielvorgabe „10-12 je Seite“/„30-60 Sekunden“ → Messart, Spanne, pro Seite),
