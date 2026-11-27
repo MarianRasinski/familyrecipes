@@ -3,6 +3,7 @@
 namespace App\Actions;
 
 use App\Enums\RevisionAction;
+use App\Models\Food;
 use App\Models\Recipe;
 use App\Models\RecipeRevision;
 use App\Models\Tag;
@@ -48,11 +49,16 @@ class SaveRecipe
             // Ein eingetragenes Gewicht gilt nur, solange Menge und Einheit gleich bleiben.
             $previous = $recipe->ingredients()->get()->keyBy(fn ($ingredient) => mb_strtolower(trim($ingredient->name)));
 
+            // Zuordnungen aus einem geteilten Rezept (bls_code + grams je Zeile) gehen vor.
+            $foodIds = Food::whereIn('bls_code', collect($data['ingredients'])->pluck('bls_code')->filter()->unique()->values())
+                ->pluck('id', 'bls_code');
+
             $recipe->ingredients()->delete();
             $recipe->ingredients()->createMany(
-                collect($data['ingredients'])->values()->map(function (array $row, int $i) use ($previous) {
+                collect($data['ingredients'])->values()->map(function (array $row, int $i) use ($previous, $foodIds) {
                     $old = $previous->get(mb_strtolower(trim($row['name'])));
                     $sameAmount = $old && $old->amount === ($row['amount'] ?? null) && $old->unit === ($row['unit'] ?? null);
+                    $sharedFood = $foodIds->get($row['bls_code'] ?? '');
 
                     return [
                         'position' => $i + 1,
@@ -60,8 +66,10 @@ class SaveRecipe
                         'unit' => $row['unit'] ?? null,
                         'name' => $row['name'],
                         'is_optional' => $row['is_optional'] ?? false,
-                        'food_id' => $old?->food_id,
-                        'grams' => $sameAmount ? $old->grams : null,
+                        'food_id' => $sharedFood ?? $old?->food_id,
+                        'grams' => $sharedFood
+                            ? (isset($row['grams']) && $row['grams'] !== '' ? (float) $row['grams'] : null)
+                            : ($sameAmount ? $old->grams : null),
                     ];
                 })->all()
             );

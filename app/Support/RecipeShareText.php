@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Enums\Difficulty;
+use App\Models\Food;
 use App\Models\Recipe;
 use App\Support\RecipeImport\IngredientLineParser;
 use Illuminate\Support\Str;
@@ -30,12 +31,31 @@ use InvalidArgumentException;
  *     Tipps:
  *     • Mit Bergkäse wird es würziger
  *
+ *     Nährwerte (BLS 4.0):
+ *     Pro Portion ca. 650 kcal · 28 g Eiweiß · 22 g Fett · 80 g Kohlenhydrate
+ *     • Spätzle → Spätzle, gekocht (BLS E461100, 500 g)
+ *
  * Beim Einlesen ist Text vor und nach dem Rezept (Grüße o. Ä.) egal. Nicht enthalten:
  * Foto, Farbe, Notizen (familienintern), Favoriten, Verlauf.
+ *
+ * Fork: Der Abschnitt „Nährwerte (BLS 4.0)“ steht immer zuletzt und überträgt die Lebensmittel-Zuordnungen
+ * (BLS-Code + eigenes Gewicht). Das Original-Rezeptbuch kennt ihn nicht und ignoriert ihn (nach dem letzten
+ * bekannten Abschnitt liest es nichts mehr ein) – geteilte Texte bleiben dort importierbar. Ohne Handangaben
+ * stehen die berechneten kcal/Eiweiß pro Portion zusätzlich in der Eckdaten-Zeile, die das Original versteht.
  */
 class RecipeShareText
 {
-    private const SECTIONS = ['zutaten' => 'ingredients', 'zubereitung' => 'steps', 'tipps' => 'tips'];
+    private const SECTIONS = [
+        'zutaten' => 'ingredients',
+        'zubereitung' => 'steps',
+        'tipps' => 'tips',
+        'nährwerte (bls 4.0)' => 'nutrition',
+    ];
+
+    private const NUTRITION_HEADING = 'Nährwerte (BLS 4.0):';
+
+    /** „• Spätzle → Spätzle, gekocht (BLS E461100, 500 g)“ */
+    private const MAPPING = '/^(.+?)\s+→\s+.*\(BLS\s+([A-Z0-9]+)(?:,\s*([\d.,]+)\s*g)?\)$/u';
 
     private const OPTIONAL = ' (optional)';
 
@@ -43,15 +63,21 @@ class RecipeShareText
 
     public static function make(Recipe $recipe): string
     {
-        $recipe->loadMissing(['ingredients', 'steps', 'tags']);
+        $recipe->loadMissing(['ingredients.food', 'steps', 'tags']);
+
+        // Berechnete Werte pro Portion; Handangaben haben in der Eckdaten-Zeile Vorrang.
+        $nutrition = $recipe->nutrition();
+        $perServing = $nutrition->hasData() ? $nutrition->perServing()->rounded() : null;
+        $calories = $recipe->calories ?: ($recipe->calories === null && $perServing ? $perServing['kcal'] : null);
+        $protein = $recipe->protein ?: ($recipe->protein === null && $perServing ? (int) round($perServing['protein']) : null);
 
         $facts = array_filter([
             $recipe->servings ? "{$recipe->servings} ".($recipe->servings === 1 ? 'Portion' : 'Portionen') : null,
             $recipe->prep_minutes ? "{$recipe->prep_minutes} Min. Vorbereitung" : null,
             $recipe->cook_minutes ? "{$recipe->cook_minutes} Min. Kochen/Backen" : null,
             $recipe->difficulty?->label(),
-            $recipe->calories ? "{$recipe->calories} kcal" : null,
-            $recipe->protein ? "{$recipe->protein} g Protein" : null,
+            $calories ? "{$calories} kcal" : null,
+            $protein ? "{$protein} g Protein" : null,
         ]);
 
         // Der Kopf darf keine Leerzeilen enthalten, sonst zerfällt er beim Einlesen.
@@ -87,7 +113,91 @@ class RecipeShareText
             }
         }
 
-        return implode("\n", $lines);
+        return implode("\n", [...$lines, ...self::nutritionSection($recipe, $perServing, $nutrition->isComplete())]);
+    }
+
+    /**
+     * Abschnitt mit den Lebensmittel-Zuordnungen – nur, wenn es welche gibt. Muss der letzte Abschnitt sein.
+     *
+     * @param  array{kcal: int, protein: float, fat: float, carbs: float, fiber: float}|null  $perServing
+     * @return list<string>
+     */
+    private static function nutritionSection(Recipe $recipe, ?array $perServing, bool $complete): array
+    {
+        $mapped = $recipe->ingredients->filter(fn ($ingredient) => $ingredient->food !== null);
+
+        if ($mapped->isEmpty()) {
+            return [];
+        }
+
+        $lines = ['', self::NUTRITION_HEADING];
+
+        if ($perServing) {
+            $g = fn (float $value) => Str::replace('.', ',', (string) round($value)).' g';
+            $lines[] = "Pro Portion ca. {$perServing['kcal']} kcal · {$g($perServing['protein'])} Eiweiß · "
+                ."{$g($perServing['fat'])} Fett · {$g($perServing['carbs'])} Kohlenhydrate"
+                .($complete ? '' : ' (nicht alle Zutaten erfasst)');
+        }
+
+        foreach ($mapped as $ingredient) {
+            $grams = $ingredient->grams !== null
+                ? ', '.Str::replace('.', ',', (string) round($ingredient->grams, 1)).' g'
+                : '';
+            $lines[] = '• '.self::oneLine($ingredient->name).' → '.self::oneLine($ingredient->food->name)
+                ." (BLS {$ingredient->food->bls_code}{$grams})";
+        }
+
+        return $lines;
+    }
+
+    /**
+     * Zuordnungen aus dem Nährwert-Abschnitt an die gleichnamigen Zutaten hängen (bls_code, grams, food_name).
+     * Unbekannte BLS-Codes werden übergangen.
+     *
+     * @param  list<array<string, mixed>>  $ingredients
+     * @param  list<string>  $lines
+     * @return list<array<string, mixed>>
+     */
+    private static function attachFoods(array $ingredients, array $lines): array
+    {
+        $mappings = [];
+
+        foreach ($lines as $line) {
+            if (preg_match(self::MAPPING, self::stripBullet($line), $m)) {
+                $mappings[] = [
+                    'name' => mb_strtolower(trim($m[1])),
+                    'code' => $m[2],
+                    'grams' => isset($m[3]) && $m[3] !== '' ? (float) str_replace(',', '.', $m[3]) : null,
+                ];
+            }
+        }
+
+        if ($mappings === []) {
+            return $ingredients;
+        }
+
+        $foods = Food::whereIn('bls_code', array_column($mappings, 'code'))->pluck('name', 'bls_code');
+
+        foreach ($mappings as $mapping) {
+            if (! $foods->has($mapping['code'])) {
+                continue;
+            }
+
+            // Erste gleichnamige Zutat ohne Zuordnung (gleiche Zutat kann mehrfach vorkommen)
+            foreach ($ingredients as $i => $ingredient) {
+                if (! isset($ingredient['bls_code']) && mb_strtolower($ingredient['name']) === $mapping['name']) {
+                    $ingredients[$i] += [
+                        'bls_code' => $mapping['code'],
+                        'grams' => $mapping['grams'],
+                        'food_name' => $foods[$mapping['code']],
+                    ];
+
+                    break;
+                }
+            }
+        }
+
+        return $ingredients;
     }
 
     /**
@@ -110,7 +220,7 @@ class RecipeShareText
     {
         $lines = preg_split('/\R/u', str_replace("\u{00A0}", ' ', $text));
         $header = [];
-        $lists = ['ingredients' => [], 'steps' => [], 'tips' => []];
+        $lists = ['ingredients' => [], 'steps' => [], 'tips' => [], 'nutrition' => []];
         $section = null;
         $block = [];
         $lastBlock = [];
@@ -147,7 +257,7 @@ class RecipeShareText
             }
         }
 
-        $ingredients = array_map(self::ingredient(...), $lists['ingredients']);
+        $ingredients = self::attachFoods(array_map(self::ingredient(...), $lists['ingredients']), $lists['nutrition']);
         $steps = array_map(self::step(...), $lists['steps'], array_keys($lists['steps']));
         $steps = array_values(array_filter($steps, fn (array $step) => $step['body'] !== ''));
 

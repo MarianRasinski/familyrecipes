@@ -90,6 +90,17 @@
                             <span class="sm:sr-only">optional</span>
                         </label>
                         <button type="button" @click="remove(index)" class="grid size-8 place-items-center rounded-full text-ink-soft hover:bg-paper-deep hover:text-accent-dark" aria-label="Zutat entfernen">✕</button>
+
+                        {{-- Lebensmittel-Zuordnung aus einem geteilten Rezept (RecipeShareText) --}}
+                        <template x-if="row.bls_code">
+                            <p class="order-last flex items-center gap-2 px-1 text-xs text-ink-soft" style="grid-column: 1 / -1">
+                                <input type="hidden" :name="`ingredients[${index}][bls_code]`" :value="row.bls_code">
+                                <input type="hidden" :name="`ingredients[${index}][grams]`" :value="row.grams ?? ''">
+                                <input type="hidden" :name="`ingredients[${index}][food_name]`" :value="row.food_name ?? ''">
+                                <span>🔗 Nährwerte: <span x-text="row.food_name"></span><span x-show="row.grams" x-text="` · ${row.grams} g`"></span></span>
+                                <button type="button" @click="row.bls_code = null; row.grams = null; row.food_name = null" class="hover:text-accent-dark" aria-label="Zuordnung entfernen">✕</button>
+                            </p>
+                        </template>
                     </div>
                 </template>
             </div>

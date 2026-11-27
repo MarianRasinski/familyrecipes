@@ -157,6 +157,22 @@ Tipps:
 - **Nicht** enthalten: Foto, Farbe, Notizen (familienintern), Favoriten, Verlauf.
 - Code: `app/Support/RecipeShareText.php`, Frontend `resources/js/recipe-share.js`.
 
+**Nährwerte beim Teilen (nur dieser Fork):** Sind Zutaten Lebensmitteln zugeordnet, hängt am Ende ein
+zusätzlicher Abschnitt mit den Werten pro Portion und den Zuordnungen (BLS-Code, eigenes Gewicht):
+
+```
+Nährwerte (BLS 4.0):
+Pro Portion ca. 775 kcal · 41 g Eiweiß · 37 g Fett · 70 g Kohlenhydrate
+• Spätzle → Spätzle, gekocht (BLS E461100)
+• Bergkäse → Bergkäse (45 % F. i. Tr.) (BLS M400000, 200 g)
+```
+
+- Beim Einlesen hängen die Zuordnungen an den gleichnamigen Zutaten; das Formular zeigt sie unter der Zutat
+  („🔗 Nährwerte: …“, mit ✕ entfernbar), gespeichert werden `food_id` und `grams`. Unbekannte Codes werden übergangen.
+- **Kompatibel mit dem Original:** Es kennt den Abschnitt nicht und liest nach dem letzten bekannten Abschnitt nichts
+  mehr ein – der Text bleibt dort importierbar (geprüft mit dem Parser des Originals). Hat das Rezept keine
+  Handangaben, stehen die berechneten kcal/Eiweiß pro Portion zusätzlich in der Eckdaten-Zeile, die das Original versteht.
+
 ## Kochmodus
 
 „👩‍🍳 Kochmodus“ auf der Rezeptseite: Vollbild, ein Schritt pro Bildschirm in großer Schrift, blättern per

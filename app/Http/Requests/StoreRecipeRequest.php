@@ -81,6 +81,9 @@ class StoreRecipeRequest extends FormRequest
             'ingredients.*.unit' => ['nullable', 'string', 'max:32'],
             'ingredients.*.name' => ['required', 'string', 'max:255'],
             'ingredients.*.is_optional' => ['boolean'],
+            // Lebensmittel-Zuordnung aus einem geteilten Rezept (RecipeShareText); unbekannte Codes übergeht SaveRecipe
+            'ingredients.*.bls_code' => ['nullable', 'string', 'max:16'],
+            'ingredients.*.grams' => ['nullable', 'numeric', 'between:0,100000'],
 
             'steps' => ['required', 'array', 'min:1', 'max:100'],
             'steps.*.body' => ['required', 'string', 'max:2000'],

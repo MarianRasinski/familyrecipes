@@ -13,7 +13,10 @@ Am 27.11.2026 das Original (tianvay/familyrecipes) übernommen: wählbares Desig
 dunkel / automatisch), gleichzeitige Zubereitungsschritte im Kochmodus, alle Familienrezepte im `RecipeSeeder`.
 Fork-Seiten dabei auf Theme-Farben umgestellt (`bg-surface`, `text-on-accent`). Die 18 fehlenden Seeder-Rezepte sind
 in der lokalen DB (jetzt 28 Rezepte); Sicherung davor: `storage/app/backups/vor-seeder-2026-11-27.sql` (nicht im Git).
-Alles committet und nach `origin/master` gepusht, 318 Tests grün, Pint sauber, Klassen-Check ohne Funde.
+Danach (ebenfalls 27.11.) „Rezepte teilen“ aus dem Original übernommen und erweitert: Der Rezepttext trägt die
+Lebensmittel-Zuordnungen im Abschnitt „Nährwerte (BLS 4.0)“ mit, der Import übernimmt sie; das Original kann solche
+Texte weiterhin einlesen (siehe README „Rezepte teilen“).
+Alles committet und nach `origin/master` gepusht, 333 Tests grün, Pint sauber, Klassen-Check ohne Funde.
 Alle Migrationen bis `2026_11_27_000001` sind auf der lokalen DB ausgeführt. Testdaten von Claude sind gelöscht.
 
 **Original später erneut übernehmen:** `git fetch upstream` → `git merge upstream/master` (Remote `upstream` ist
@@ -78,6 +81,8 @@ Größere Brocken mit Build (neues JS): Pausen-Timer im Protokoll, Drag & Drop i
 - [x] **Prüfwerkzeuge:** `scripts/dev/check-tailwind-classes.py`, `scripts/dev/screenshot.sh`.
 - [x] **Original übernommen (27.11.2026):** Design wählbar (Catppuccin Mocha), gleichzeitige Schritte,
       Familienrezepte im Seeder; Fork-Seiten auf Theme-Farben, 18 Rezepte in die lokale DB eingespielt.
+- [x] **Rezepte teilen mit Nährwerten (27.11.2026):** Teilen/Import aus dem Original + Abschnitt „Nährwerte (BLS 4.0)“
+      mit Lebensmittel-Zuordnungen; Import übernimmt sie, bleibt mit dem Original kompatibel.
 
 ## Offen – Ernährung & Planung
 
