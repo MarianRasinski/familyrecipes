@@ -18,6 +18,10 @@ Lebensmittel-Zuordnungen im Abschnitt „Nährwerte (BLS 4.0)“ mit, der Import
 Texte weiterhin einlesen (siehe README „Rezepte teilen“).
 Alles committet und nach `origin/master` gepusht, 333 Tests grün, Pint sauber, Klassen-Check ohne Funde.
 Alle Migrationen bis `2026_11_27_000001` sind auf der lokalen DB ausgeführt. Testdaten von Claude sind gelöscht.
+Ebenfalls 27.11.: **3D-Animation als Prototyp** für Bird Dog (three.js fest unter `public/vendor/three/`, Daten in
+`config/exercise_animations.php`, SVG bleibt Fallback) – im eingebauten Browser (WebGL) hell/dunkel und in
+Handygröße geprüft, 339 Tests grün. **Offen beim Nutzer:** auf iPhone/iPad ansehen und entscheiden, ob alle Übungen
+eine Animation bekommen (siehe „Offen – Training“).
 
 **Original später erneut übernehmen:** `git fetch upstream` → `git merge upstream/master` (Remote `upstream` ist
 eingerichtet), danach Klassen-Check, Tests, `php artisan migrate --force`; neue Seeder-Rezepte mit
@@ -78,6 +82,8 @@ Größere Brocken mit Build (neues JS): Pausen-Timer im Protokoll, Drag & Drop i
 - [x] **Übungsbilder & Muskelkarte:** Strichfiguren Start → Ende für alle 20 Übungen
       (`config/exercise_illustrations.php`), Körper vorne/hinten mit Haupt-/Nebenmuskulatur
       (`config/muscle_map.php`), auf der Übungsseite und als Belastungsübersicht je Einheit.
+- [x] **3D-Animation Prototyp (27.11.2026):** Bird Dog als three.js-Schleife auf der Übungsseite, Bewegungsdaten in
+      `config/exercise_animations.php`, Renderer `public/js/exercise-animation.js`, SVG als Fallback.
 - [x] **Prüfwerkzeuge:** `scripts/dev/check-tailwind-classes.py`, `scripts/dev/screenshot.sh`.
 - [x] **Original übernommen (27.11.2026):** Design wählbar (Catppuccin Mocha), gleichzeitige Schritte,
       Familienrezepte im Seeder; Fork-Seiten auf Theme-Farben, 18 Rezepte in die lokale DB eingespielt.
@@ -109,6 +115,11 @@ Größere Brocken mit Build (neues JS): Pausen-Timer im Protokoll, Drag & Drop i
 
 ## Offen – Training
 
+- [ ] **3D-Animationen für alle Übungen** (Prototyp Bird Dog läuft): erst auf echtem iPhone/iPad prüfen (Flüssigkeit,
+      Akku, Optik), dann die übrigen 19 Übungen aus `ganzkoerper.json` als Daten in `config/exercise_animations.php`.
+      Für Geräte (Kettlebell, Kurzhanteln, Liegestützgriffe, Rudergerät) braucht der Renderer noch Requisiten
+      (an Hand-Gelenk hängen bzw. Szene `rower`); Plank/Seitstütz brauchen Drehung um X/Y (Seitlage).
+      Optional: Apache `mod_deflate` für `.js` einschalten (three.js 2,1 MB → ~0,4 MB beim ersten Laden).
 - [ ] Belastungsübersicht für die ganze Woche (alle geplanten Einheiten bzw. das Protokoll)
 - [ ] Weitere Vorlagen (Ober-/Unterkörper, Push/Pull), Einheit kopieren
 - [ ] Übungen im Browser anlegen/bearbeiten (heute nur per Import; dann auch Übungsbild und Muskelzuordnung pflegen)

@@ -311,6 +311,26 @@ Unter „Übungen“ (für alle Familienmitglieder lesbar) steht der Übungskata
   `config/muscle_map.php`.
 - Beides ist reines SVG mit den Theme-Farben – kein Build nötig.
 
+### 3D-Animationen (Prototyp: Bird Dog)
+
+- Auf der Übungsseite läuft eine **3D-Schleife** (three.js) statt der Strichfiguren, sofern die Übung Bewegungsdaten
+  hat – bisher nur **Bird Dog**: Vierfüßlerstand → rechter Arm + linkes Bein strecken → halten → zurück → Seite
+  wechseln. Unter dem Bild steht die aktuelle Phase. Antippen (Bild oder Knopf) = **Anhalten/Abspielen**.
+- Schonend fürs Handy: läuft nur, solange die Animation sichtbar und der Tab im Vordergrund ist; bei „Bewegung
+  reduzieren“ (iOS/macOS/Windows) erscheint ein Standbild, das man per Tipp starten kann. Farben kommen aus dem Design
+  (Papier/Mocha) und wechseln mit.
+- **Fallback:** ohne WebGL, bei einem JS-Fehler oder wenn das Modul nicht lädt, bleiben die SVG-Strichfiguren stehen.
+- Aufbau: `config/exercise_animations.php` (nur Daten: Haltungen je Gelenk + Ablauf), `App\Support\Training\ExerciseAnimation`
+  (prüft die Daten, löst `extends` auf), `<x-exercise-animation :exercise>` (Container + SVG-Fallback),
+  `public/js/exercise-animation.js` (Figur aus Kapseln/Kugeln, Kamera, Abspielen – ohne Build, ES-Modul),
+  three.js 0.187.0 fest unter `public/vendor/three/` (MIT, Quelle/Prüfsumme in der dortigen `README.md`, kein CDN).
+- **Neue Übung animieren:** in `config/exercise_animations.php` einen Eintrag mit dem Slug anlegen – Haltungen
+  (`poses`, Winkel in Grad je Gelenk, `extends` für Varianten), Ablauf (`timeline`: Haltung, Sekunden hin, Sekunden
+  halten, Beschriftung), Kamera (`direction`, `target`, `size` = Bereich in Metern, der sichtbar sein muss). Grundhaltung
+  aller Gelenke 0° = aufrecht stehen, Blick in +X, rechte Seite +Z; positiver Z-Winkel schwenkt ein Glied nach vorne.
+  `ExerciseAnimationTest` prüft jeden Eintrag (unbekannte Gelenke, fehlende Haltungen, Kreise in `extends`).
+- three.js wird nur auf Seiten mit Animation geladen (2,1 MB unkomprimiert, danach im Browser-Cache).
+
 ## Trainingsplan
 
 „Training“ (Navigation, `/training`) – jede Person plant ihr eigenes Training (privat, auch Kinder):

@@ -129,6 +129,13 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   `<x-exercise-illustration :exercise>` (Strichfiguren aus `config/exercise_illustrations.php`, Schlüssel = Slug;
   fehlende hintere Gliedmaßen werden 2 px versetzt ergänzt, `null` = weglassen). Tests prüfen, dass jede Übung und
   jede Muskelgruppe aus `ganzkoerper.json` abgedeckt ist → neue Übungen dort ergänzen.
+- 3D-Übungsanimationen (Prototyp, bisher nur `bird-dog`): Daten in `config/exercise_animations.php` (Haltungen je
+  Gelenk in Grad, `extends`, `timeline` = [Haltung, Sek. hin, Sek. halten, Beschriftung], Kamera), geprüft/aufgelöst von
+  `Support/Training/ExerciseAnimation` (`JOINTS` muss zu `JOINTS` im JS passen – Test prüft das). `<x-exercise-animation>`
+  gibt Container (`data-exercise-animation` = JSON) + `<x-exercise-illustration>` als Fallback aus, ohne Daten nur das SVG.
+  Renderer `public/js/exercise-animation.js` (ES-Modul **außerhalb von Vite**, importiert `../vendor/three/three.module.js`;
+  three.js 0.187.0 unverändert aus dem npm-Paket, Herkunft in `public/vendor/three/README.md`). Farben per 1×1-Canvas aus
+  `--color-…`, Neuzeichnen bei `data-theme`-/Dunkelmodus-Wechsel.
 - Trainingsplan (`/training`): `Workout` (user_id, name, notes) → `WorkoutExercise` (exercise_id, position, sets,
   target-Text, rest_seconds, notes), `ScheduledWorkout` (user_id + weekday 1–7 unique → workout_id). `TrainingDay`
   = Abweichung pro Datum mit `is_training`; ohne Zeile gilt der Wochenplan (`ToggleTrainingDay` löscht die Zeile,
@@ -188,6 +195,11 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
 - Neue Oberflächen ohne Build: nur vorhandene Klassen (Klassen-Check), Alpine nur inline (`x-data` im Blade) bzw.
   vorhandene Module (`recipePicker` ist generisch: id/title/emoji/favorite). Grafiken als SVG mit
   `var(--color-…)`-Theme-Farben (`progress-ring`, `progress-chart`, `muscle-map`, `exercise-illustration`).
+- 3D-Animation: Headless-Edge (`screenshot.sh`) ist ungeeignet – zum Prüfen den eingebauten Browser (WebGL) nehmen.
+  Fallback testen: `HTMLCanvasElement.prototype.getContext` für `webgl*` auf `null` setzen und das Modul mit neuem
+  Query-Parameter erneut importieren. Klassen, die das JS setzt, prüft der Klassen-Check nicht → im JS keine
+  Tailwind-Klassen, nur `hidden`-Attribut und Inline-Styles. Unicode-Symbole wie ▶ mit `︎`, sonst Emoji (iOS).
+  Das npm-Paket von three.js hat keine `.min.js` → unminifiziert (2,1 MB); Apache hat `mod_deflate` aus.
 - Seit dem Merge des Designs aus dem Original (27.11.2026, Catppuccin Mocha): keine festen Farben `bg-white`/
   `text-white`/`#fff` – stattdessen `bg-surface`, `text-on-accent`, `var(--color-surface)`.
 - Mehrere Aktionen in einem Formular (verschieben, entfernen, Satz hinzufügen): Submit-Knöpfe mit `name`/`value`

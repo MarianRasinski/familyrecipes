@@ -21,7 +21,7 @@
             @endif
         </header>
 
-        <x-exercise-illustration :exercise="$exercise" class="card-section mb-6" />
+        <x-exercise-animation :exercise="$exercise" class="card-section mb-6" />
 
         <div class="grid gap-6 sm:grid-cols-2">
             <section class="card-section">
