@@ -129,9 +129,12 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   `<x-exercise-illustration :exercise>` (Strichfiguren aus `config/exercise_illustrations.php`, Schlüssel = Slug;
   fehlende hintere Gliedmaßen werden 2 px versetzt ergänzt, `null` = weglassen). Tests prüfen, dass jede Übung und
   jede Muskelgruppe aus `ganzkoerper.json` abgedeckt ist → neue Übungen dort ergänzen.
-- 3D-Übungsanimationen (Prototyp, bisher nur `bird-dog`): Daten in `config/exercise_animations.php` (Haltungen je
-  Gelenk in Grad, `extends`, `timeline` = [Haltung, Sek. hin, Sek. halten, Beschriftung], Kamera), geprüft/aufgelöst von
-  `Support/Training/ExerciseAnimation` (`JOINTS` muss zu `JOINTS` im JS passen – Test prüft das). `<x-exercise-animation>`
+- 3D-Übungsanimationen (alle 20 Übungen): Daten in `config/exercise_animations.php` (Haltungen je Gelenk in Grad inkl.
+  `wrist_*`, `extends`, `anchor`, `timeline` = [Haltung, Sek. hin, Sek. halten, Beschriftung], `props`, `scene`
+  mat/rower, Kamera-Richtung; Aufbau im Dateikopf), geprüft/aufgelöst von `Support/Training/ExerciseAnimation`
+  (`JOINTS` muss zu `JOINTS` im JS passen – Test prüft das; Test verlangt eine Animation je Katalogübung).
+  Becken ohne `pos` → Renderer setzt es auf den Boden und hält die Anker-Gelenke bei x = 0; Kamera-Ausschnitt automatisch.
+  Haltungen ohne Browser nachrechnen: `python scripts/dev/animation-poses.py <slug>` (Maße = `BODY` im JS). `<x-exercise-animation>`
   gibt Container (`data-exercise-animation` = JSON) + `<x-exercise-illustration>` als Fallback aus, ohne Daten nur das SVG.
   Renderer `public/js/exercise-animation.js` (ES-Modul **außerhalb von Vite**, importiert `../vendor/three/three.module.js`;
   three.js 0.187.0 unverändert aus dem npm-Paket, Herkunft in `public/vendor/three/README.md`). Farben per 1×1-Canvas aus
@@ -198,8 +201,11 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
 - 3D-Animation: Headless-Edge (`screenshot.sh`) ist ungeeignet – zum Prüfen den eingebauten Browser (WebGL) nehmen.
   Fallback testen: `HTMLCanvasElement.prototype.getContext` für `webgl*` auf `null` setzen und das Modul mit neuem
   Query-Parameter erneut importieren. Klassen, die das JS setzt, prüft der Klassen-Check nicht → im JS keine
-  Tailwind-Klassen, nur `hidden`-Attribut und Inline-Styles. Unicode-Symbole wie ▶ mit `︎`, sonst Emoji (iOS).
+  Tailwind-Klassen, nur `hidden`-Attribut und Inline-Styles. Unicode-Symbole wie ▶ mit `\uFE0E`, sonst Emoji (iOS).
   Das npm-Paket von three.js hat keine `.min.js` → unminifiziert (2,1 MB); Apache hat `mod_deflate` aus.
+  Prüfen aller Haltungen: im Browser `document.querySelector('[data-exercise-animation]').exerciseAnimation.seek(sek)`
+  stellt die Figur auf eine Zeit der Schleife (`.timeline.parts` = Abschnitte). Euler-Reihenfolge XYZ: eine X-Drehung
+  wirkt im Elternglied zuletzt → Arm nach vorne + zusammenführen braucht Y, hängend X.
 - Seit dem Merge des Designs aus dem Original (27.11.2026, Catppuccin Mocha): keine festen Farben `bg-white`/
   `text-white`/`#fff` – stattdessen `bg-surface`, `text-on-accent`, `var(--color-surface)`.
 - Mehrere Aktionen in einem Formular (verschieben, entfernen, Satz hinzufügen): Submit-Knöpfe mit `name`/`value`

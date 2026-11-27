@@ -38,8 +38,9 @@ class ExerciseAnimationTest extends TestCase
             ->assertSee('Animation anhalten');
     }
 
-    public function test_other_exercises_only_show_the_svg(): void
+    public function test_exercises_without_animation_data_only_show_the_svg(): void
     {
+        config(['exercise_animations.dead-bug' => null]);
         $exercise = Exercise::factory()->create(['name' => 'Dead Bug', 'slug' => 'dead-bug']);
 
         $this->get(route('exercises.show', $exercise))
@@ -49,12 +50,12 @@ class ExerciseAnimationTest extends TestCase
             ->assertDontSee('exercise-animation.js', false);
     }
 
-    public function test_every_animation_is_valid_and_belongs_to_a_catalog_exercise(): void
+    public function test_every_catalog_exercise_has_a_valid_animation(): void
     {
         $catalog = collect(json_decode(file_get_contents(database_path('data/exercises/ganzkoerper.json')), true)['uebungen'])
             ->map(fn (array $exercise) => Str::slug($exercise['name'], language: 'de'));
 
-        $this->assertNotEmpty(config('exercise_animations'));
+        $this->assertEqualsCanonicalizing($catalog->all(), array_keys(config('exercise_animations')), 'Jede Übung braucht genau eine Animation');
         foreach (config('exercise_animations') as $slug => $definition) {
             $this->assertContains($slug, $catalog, "Animation „{$slug}“ gehört zu keiner Übung im Katalog");
             $this->assertSame([], ExerciseAnimation::problems($definition), "Animation „{$slug}“ ist fehlerhaft");

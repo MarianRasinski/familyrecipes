@@ -6,24 +6,26 @@ use App\Models\Exercise;
 
 /**
  * Bewegungsdaten einer 3D-Übungsanimation aus `config/exercise_animations.php` (Schlüssel = Slug).
- * Löst `extends` der Haltungen auf und liefert die Daten so, wie `public/js/exercise-animation.js` sie erwartet.
- * Die Darstellung (Figur, Farben, Kamera) steckt nur im JS – neue Übungen brauchen nur Daten.
+ * Prüft die Daten, löst `extends` der Haltungen auf und liefert sie so, wie `public/js/exercise-animation.js` sie
+ * erwartet. Die Darstellung (Figur, Geräte, Farben, Kamera) steckt nur im JS – neue Übungen brauchen nur Daten.
  */
 final class ExerciseAnimation
 {
     /** Gelenke der Figur – muss zu `JOINTS` in `public/js/exercise-animation.js` passen. */
     public const JOINTS = [
         'root', 'spine', 'neck',
-        'shoulder_l', 'elbow_l', 'shoulder_r', 'elbow_r',
+        'shoulder_l', 'elbow_l', 'wrist_l', 'shoulder_r', 'elbow_r', 'wrist_r',
         'hip_l', 'knee_l', 'ankle_l', 'hip_r', 'knee_r', 'ankle_r',
     ];
 
-    public const SCENES = ['mat'];
+    public const SCENES = ['mat', 'rower'];
+
+    public const PROPS = ['kettlebell', 'dumbbell', 'handles', 'bar'];
 
     /**
-     * Fertige Daten für die Übung oder null, wenn es keine Animation gibt.
+     * Fertige Daten für die Übung oder null, wenn es keine (gültige) Animation gibt.
      *
-     * @return array{camera: array<string, mixed>, scene: ?string, poses: array<string, array<string, mixed>>, timeline: list<array{pose: string, move: float, hold: float, label: ?string}>}|null
+     * @return array{camera: array<string, mixed>, scene: ?string, anchor: ?list<string>, props: list<array<string, mixed>>, poses: array<string, array<string, mixed>>, timeline: list<array{pose: string, move: float, hold: float, label: ?string}>}|null
      */
     public static function forExercise(Exercise $exercise): ?array
     {
@@ -44,8 +46,10 @@ final class ExerciseAnimation
         }
 
         return [
-            'camera' => $definition['camera'] ?? [],
+            'camera' => (object) ($definition['camera'] ?? []),
             'scene' => $definition['scene'] ?? null,
+            'anchor' => $definition['anchor'] ?? null,
+            'props' => $definition['props'] ?? [],
             'poses' => $poses,
             'timeline' => array_map(fn (array $step) => [
                 'pose' => $step[0],
@@ -78,6 +82,26 @@ final class ExerciseAnimation
             $problems[] = "unbekannte Szene „{$definition['scene']}“";
         }
 
+        if (isset($definition['anchor']) && ! self::isJointList($definition['anchor'])) {
+            $problems[] = '„anchor“ braucht eine Liste bekannter Gelenke';
+        }
+
+        foreach ($definition['props'] ?? [] as $i => $prop) {
+            $where = 'Gerät '.($i + 1);
+            if (! in_array($prop['type'] ?? null, self::PROPS, true)) {
+                $problems[] = "{$where}: unbekannte Art „".($prop['type'] ?? '').'“';
+            }
+            if (isset($prop['on']) && ! in_array($prop['on'], self::JOINTS, true)) {
+                $problems[] = "{$where}: unbekanntes Gelenk „{$prop['on']}“";
+            }
+            if (isset($prop['offset']) && ! self::isVector($prop['offset'])) {
+                $problems[] = "{$where}: „offset“ braucht drei Zahlen";
+            }
+            if (isset($prop['axis']) && ! in_array($prop['axis'], ['x', 'z'], true)) {
+                $problems[] = "{$where}: „axis“ ist x oder z";
+            }
+        }
+
         foreach ($poses as $name => $pose) {
             foreach ($pose as $joint => $value) {
                 if ($joint === 'extends') {
@@ -87,13 +111,22 @@ final class ExerciseAnimation
 
                     continue;
                 }
+                if ($joint === 'anchor') {
+                    if (! self::isJointList($value)) {
+                        $problems[] = "Haltung „{$name}“: „anchor“ braucht eine Liste bekannter Gelenke";
+                    }
+
+                    continue;
+                }
                 if (! in_array($joint, self::JOINTS, true)) {
                     $problems[] = "Haltung „{$name}“: unbekanntes Gelenk „{$joint}“";
 
                     continue;
                 }
-                $angles = $joint === 'root' ? ($value['rot'] ?? [0, 0, 0]) : $value;
-                if (! self::isVector($angles) || ($joint === 'root' && ! self::isVector($value['pos'] ?? [0, 0, 0]))) {
+                $valid = $joint === 'root'
+                    ? self::isVector($value['rot'] ?? [0, 0, 0]) && (! isset($value['pos']) || self::isVector($value['pos'], allowNull: true))
+                    : self::isVector($value);
+                if (! $valid) {
                     $problems[] = "Haltung „{$name}“: „{$joint}“ braucht drei Zahlen";
                 }
             }
@@ -135,9 +168,15 @@ final class ExerciseAnimation
         return array_replace($base, $pose);
     }
 
-    private static function isVector(mixed $value): bool
+    /** Drei Zahlen; bei der Beckenposition darf x bzw. y null sein (= automatisch). */
+    private static function isVector(mixed $value, bool $allowNull = false): bool
     {
         return is_array($value) && array_is_list($value) && count($value) === 3
-            && count(array_filter($value, is_numeric(...))) === 3;
+            && count(array_filter($value, fn ($v) => is_numeric($v) || ($allowNull && $v === null))) === 3;
+    }
+
+    private static function isJointList(mixed $value): bool
+    {
+        return is_array($value) && $value !== [] && array_diff($value, self::JOINTS) === [];
     }
 }
