@@ -87,7 +87,8 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   `WishList` (Wunsch offen bis im Plan; „erfüllt“ wird berechnet), `ShoppingList`/`ShoppingListItem`/
   `Quantity` (Mengen addieren), `CookingSteps` (Zutaten/Timer je Schritt), `LastEaten`,
   `RecipeImport/` (`JsonLdRecipeParser`, `IngredientLineParser`, `UrlGuard` gegen Heimnetz-Abrufe),
-  `Training/ExerciseTarget` (Zielvorgabe „10-12 je Seite“/„30-60 Sekunden“ → Messart, Spanne, pro Seite).
+  `Training/ExerciseTarget` (Zielvorgabe „10-12 je Seite“/„30-60 Sekunden“ → Messart, Spanne, pro Seite),
+  `RecipeShareText` (einheitlicher Rezepttext zum Teilen, Import über dieselbe Seite wie Links).
 - Übungskatalog: `Exercise` ↔ `Equipment` (Gerätetyp mit `variants` + `is_available`, Pivot
   `EquipmentExercise.is_optional`) und `MuscleGroup` (Pivot `ExerciseMuscleGroup.is_primary`).
   Enums `ExerciseLevel`, `ExerciseMeasure`. Import-Schlüssel `source` (Dateiname) + `external_id`.
@@ -101,6 +102,10 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   Synonyme), `IngredientNutrition` (Status counted/optional/negligible/no_food/no_weight), `RecipeNutrition`
   (`$recipe->nutrition()`, braucht `ingredients.food` geladen). Alle Annahmen in `config/nutrition.php`.
   `SaveRecipe` übernimmt Zuordnungen gleichnamiger Zutaten. Zuordnungen stehen nicht im Änderungsprotokoll.
+  Geteilte Rezepte (`RecipeShareText`): Fork-Abschnitt „Nährwerte (BLS 4.0)“ **immer als letzter Abschnitt** (sonst
+  bricht der Import im Original), Zeilen `• Zutat → Lebensmittel (BLS CODE[, 200 g])`. Import → Formularzeilen mit
+  `bls_code`/`grams`/`food_name` (versteckte Felder) → `SaveRecipe` setzt `food_id`/`grams` vorrangig.
+  Beim Ändern des Formats `RecipeShareNutritionTest` + Original-Parser (`git show upstream/master:…`) gegenprüfen.
   Handangaben `recipes.calories/protein` werden nur angezeigt, solange nichts berechnet ist.
   Rezeptübersicht: Enum `RecipeFilter` (`?eigenschaft=high-protein|low-carb|schnell`, Grenzen `nutrition.recipe_filters`);
   mit Filter wird in PHP gefiltert und per `LengthAwarePaginator` geblättert (Index lädt immer `ingredients.food`).
@@ -144,7 +149,7 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
   Rezepte löschen, Benutzerverwaltung und Änderungsprotokoll: nur Admin.
 - Model `MealSuggestion` = ein **Wunsch** (UI sagt „Wunsch/wünschen“, Tabelle heißt `meal_suggestions`).
 - Frontend: Alpine-Komponenten in `resources/js/*.js`, registriert in `app.js` (`shoppingList`,
-  `cookingMode`, `recipePicker`, `recipeAppearance`). Layouts: `components/layouts/{app,guest,focus}`,
+  `cookingMode`, `recipePicker`, `recipeAppearance`, `recipeShare`; Kopieren mit Fallback in `clipboard.js`). Layouts: `components/layouts/{app,guest,focus}`,
   gemeinsamer `<head>` in `partials/head.blade.php`.
 - Tests: `travelTo('2026-10-14 18:00')` (Mittwoch, KW 42) für Wochenlogik; Factory-States
   `User::factory()->admin()/child()`, `Recipe::factory()->complete()`.

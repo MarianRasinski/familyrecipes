@@ -12,6 +12,7 @@ use App\Models\Recipe;
 use App\Models\Tag;
 use App\Support\LastEaten;
 use App\Support\Quantity;
+use App\Support\RecipeShareText;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -109,6 +110,7 @@ class RecipeController extends Controller
             'nutrition' => $recipe->nutrition(),
             'isFavorite' => $request->user()->hasFavorited($recipe),
             'lastEaten' => LastEaten::forRecipe($recipe->id),
+            'shareText' => RecipeShareText::make($recipe),
         ]);
     }
 

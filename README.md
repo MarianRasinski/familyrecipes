@@ -107,7 +107,7 @@ speichert sie dauerhaft zwischen. Voraussetzung: In der MariaDB muss `max_allowe
   laufen, weil jede nur ihre eigenen Dateien findet. Bis dahin werden diese Fotos weiter als Datei angezeigt.
 - Die Dateien bleiben als Sicherung liegen und können danach gelöscht werden.
 
-## Rezept per Link importieren
+## Rezept per Link oder geteiltem Text importieren
 
 „🔗 Aus Link importieren“ (Rezeptübersicht oder „Neues Rezept“, für Erwachsene): Link z. B. von Chefkoch
 einfügen → Titel, Beschreibung, Portionen, Zeiten, Kalorien, Zutaten (in Menge/Einheit/Name zerlegt),
@@ -119,6 +119,43 @@ Schritte, Tags und Foto landen im Rezeptformular und werden erst beim Speichern 
 - Aus Sicherheitsgründen werden nur öffentliche Adressen abgerufen (auch nach Weiterleitungen),
   keine Geräte im Heimnetz. Nicht gespeicherte Import-Fotos werden nach einem Tag gelöscht.
 - Code: `app/Actions/ImportRecipeFromUrl.php`, `app/Support/RecipeImport/`.
+
+## Rezepte teilen
+
+„↗ Teilen“ auf jeder Rezeptseite (alle, auch Kinder) zeigt das Rezept als Text in einem festen,
+lesbaren Format – nur das Rezept, ohne Gruß oder Code. Damit passt es in WhatsApp, eine Mail oder
+unter ein Kochvideo. Verschicken per Teilen-Dialog (nur HTTPS), „Kopieren“, WhatsApp oder E-Mail;
+klappt Kopieren nicht, ist der Text im Feld markiert zum Selbstkopieren.
+
+```
+🧀 Omas Käsespätzle
+Mit Röstzwiebeln – wie früher.
+4 Portionen · 20 Min. Vorbereitung · 15 Min. Kochen/Backen · Einfach · 650 kcal · 28 g Protein
+Tags: Vegetarisch, Klassiker
+Quelle: Oma Hilde
+
+Zutaten:
+• 500 g Spätzle
+• 1 Bund Schnittlauch (optional)
+
+Zubereitung:
+1. Spätzle kochen.
+2. (gleichzeitig) Zwiebeln rösten.
+
+Tipps:
+• Mit Bergkäse wird es würziger
+```
+
+- **Einlesen:** Text unter „Rezept importieren“ ins Feld „Link oder geteiltes Rezept“ einfügen. Erkannt
+  wird ein Text mit den Zeilen „Zutaten:“ und „Zubereitung:“; Kopf = letzter Absatz davor (Emoji +
+  Titel, Beschreibung, Eckdaten, Tags, Quelle – alles optional außer dem Titel). Text davor/danach,
+  `-`/`*` statt `•` und Schritte ohne Nummer gehen auch – so lassen sich auch von Hand getippte Rezepte
+  übernehmen. Das Formular wird vorausgefüllt und erst beim Speichern übernommen; gibt es den Titel
+  schon, erscheint ein Hinweis.
+- Zutatenzeilen zerlegt der `IngredientLineParser` vom Link-Import. Unbekannte Einheiten (z. B. „groß“)
+  landen dabei im Namen – liest sich gleich, nur die Felder sind anders aufgeteilt.
+- **Nicht** enthalten: Foto, Farbe, Notizen (familienintern), Favoriten, Verlauf.
+- Code: `app/Support/RecipeShareText.php`, Frontend `resources/js/recipe-share.js`.
 
 ## Kochmodus
 
