@@ -317,7 +317,8 @@ Unter „Übungen“ (für alle Familienmitglieder lesbar) steht der Übungskata
   Katalogs, mit Geräten (Kettlebell, Kurzhanteln, Liegestützgriffe, Rudergerät mit Sitz und Kette) und Matte.
   Kreisende Bewegungen (Kettlebell Halo) laufen flüssig ohne Stopp an den Zwischenpunkten. Beidhändige Übungen
   (Trizeps Curls liegend/über Kopf) halten die Glocke an beiden Griffhörnern.
-  Unter dem Bild steht die aktuelle Phase („Hüfte strecken …“). Antippen (Bild oder Knopf) = **Anhalten/Abspielen**.
+  Unter dem Bild stehen die aktuelle Phase („Hüfte strecken …“) und der Knopf **Anhalten/Abspielen** (auch Antippen
+  des Bildes schaltet um).
 - Schonend fürs Handy: läuft nur, solange die Animation sichtbar und der Tab im Vordergrund ist; bei „Bewegung
   reduzieren“ (iOS/macOS/Windows) erscheint ein Standbild, das man per Tipp starten kann. Farben kommen aus dem Design
   (Papier/Mocha) und wechseln mit.

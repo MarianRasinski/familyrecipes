@@ -23,7 +23,8 @@ Ebenfalls 27.11.: **3D-Animationen für alle 20 Übungen** (three.js fest unter 
 Übung Haltung für Haltung, hell/dunkel und in Handygröße geprüft, 339 Tests grün.
 Danach (27.11.) **Kettlebell Halo** als 21. Übung ergänzt (Katalog, Bild, 3D), 340 Tests grün, Katalog lokal importiert.
 Zuletzt (27.11.) **Kettlebell Trizeps Curls liegend** und **Overhead Trizeps Curls** (beidhändig) als 22./23. Übung,
-im eingebauten Browser in Handygröße geprüft. Bekannt: der Knopf „Anhalten“ überdeckt bei Über-Kopf-Übungen den Kopf.
+im eingebauten Browser in Handygröße geprüft. Knopf „Anhalten“ steht jetzt unter dem Bild neben der Phase (verdeckte
+vorher bei Über-Kopf-Übungen den Kopf).
 **Offen beim Nutzer:** auf echtem iPhone/iPad ansehen (Flüssigkeit, Akku, ob die Bewegungen stimmen).
 
 **Original später erneut übernehmen:** `git fetch upstream` → `git merge upstream/master` (Remote `upstream` ist
