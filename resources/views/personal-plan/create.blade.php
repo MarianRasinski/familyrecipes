@@ -41,10 +41,10 @@
 
             <div class="flex gap-1 rounded-full bg-paper-deep p-1 text-sm font-medium" role="tablist">
                 <button type="button" role="tab" @click="type = 'recipe'" :aria-selected="type === 'recipe'"
-                        :class="type === 'recipe' ? 'bg-white shadow-sm text-ink' : 'text-ink-soft'"
+                        :class="type === 'recipe' ? 'bg-surface shadow-sm text-ink' : 'text-ink-soft'"
                         class="flex-1 rounded-full px-3 py-2 whitespace-nowrap transition">Rezept</button>
                 <button type="button" role="tab" @click="type = 'food'" :aria-selected="type === 'food'"
-                        :class="type === 'food' ? 'bg-white shadow-sm text-ink' : 'text-ink-soft'"
+                        :class="type === 'food' ? 'bg-surface shadow-sm text-ink' : 'text-ink-soft'"
                         class="flex-1 rounded-full px-3 py-2 whitespace-nowrap transition">Lebensmittel</button>
             </div>
 
@@ -75,7 +75,7 @@
                                 :class="! onlyFavorites ? 'chip-active' : ''" class="chip">Alle Rezepte</button>
                     </div>
 
-                    <ul class="max-h-72 divide-y divide-line overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white" role="listbox" aria-label="Rezepte">
+                    <ul class="max-h-72 divide-y divide-line overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface" role="listbox" aria-label="Rezepte">
                         <template x-for="recipe in filtered" :key="recipe.id">
                             <li>
                                 <button type="button" @click="select(recipe)" role="option" :aria-selected="selectedId === recipe.id"
@@ -123,7 +123,7 @@
                     <input id="food-search" x-ref="foodSearch" type="search" class="field" placeholder="z. B. Haferflocken, Banane, Skyr …" autocomplete="off"
                            x-model="q" @input.debounce.300ms="search()" @keydown.escape="results = []">
                     <div x-cloak x-show="results.length > 0"
-                         class="absolute left-0 z-10 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-white py-2 text-sm shadow-[0_12px_32px_-12px_rgb(43_36_32/0.25)]">
+                         class="absolute left-0 z-10 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-surface py-2 text-sm shadow-[0_12px_32px_-12px_rgb(43_36_32/0.25)]">
                         <template x-for="result in results" :key="result.id">
                             <button type="button" class="block w-full px-4 py-2 text-left hover:bg-paper" @click="choose(result)">
                                 <span x-text="result.name"></span>

@@ -166,6 +166,8 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
 - Datumsspalten nur mit `whereDate`/`betweenDates` vergleichen (SQLite speichert `Y-m-d H:i:s`).
 - Blade: nach einem einzeiligen `@php(...)` keinen `@php … @endphp`-Block mehr in derselben Datei.
 - `@js(...)` kodiert Umlaute als `\u00fc` – in Tests View-Daten (`assertViewHas`) statt Text prüfen.
+- Zwei Designs (`App\Enums\Theme`: Papier/Mocha/Auto): in Views nur Theme-Farben nutzen
+  (`bg-surface`, `text-on-accent`, `paper`, `ink`, `line`, `accent` …), kein `bg-white`/`text-white`/Grautöne.
 - Route `rezepte/importieren` muss vor `Route::resource('rezepte')` stehen.
 - Slugs mit `language: 'de'`: „Gesäß“ → `gesaess` (in Tests beachten).
 - Pivot-Flags (`is_optional`, `is_primary`) nur über die Pivot-Klassen lesen, sonst kommt `1` statt `true`.
@@ -178,6 +180,8 @@ php artisan foods:import     # 7.140 Lebensmittel aus database/data/foods/bls_4_
 - Neue Oberflächen ohne Build: nur vorhandene Klassen (Klassen-Check), Alpine nur inline (`x-data` im Blade) bzw.
   vorhandene Module (`recipePicker` ist generisch: id/title/emoji/favorite). Grafiken als SVG mit
   `var(--color-…)`-Theme-Farben (`progress-ring`, `progress-chart`, `muscle-map`, `exercise-illustration`).
+- Seit dem Merge des Designs aus dem Original (27.11.2026, Catppuccin Mocha): keine festen Farben `bg-white`/
+  `text-white`/`#fff` – stattdessen `bg-surface`, `text-on-accent`, `var(--color-surface)`.
 - Mehrere Aktionen in einem Formular (verschieben, entfernen, Satz hinzufügen): Submit-Knöpfe mit `name`/`value`
   und als erstes Element ein verstecktes Standard-Submit (`class="hidden"`), damit Enter speichert.
 - Relationen mit `orderBy` (z. B. `$session->sets()`) vor einer anderen Sortierung mit `reorder()` zurücksetzen.

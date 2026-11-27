@@ -15,7 +15,7 @@
             <ul class="space-y-3">
                 @foreach ($sessions as $session)
                     <li>
-                        <a href="{{ route('workout-sessions.show', $session) }}" class="flex items-center gap-4 rounded-3xl border border-line bg-white p-5 transition hover:border-ink-soft">
+                        <a href="{{ route('workout-sessions.show', $session) }}" class="flex items-center gap-4 rounded-3xl border border-line bg-surface p-5 transition hover:border-ink-soft">
                             <span class="w-16 shrink-0 text-center">
                                 <span class="block font-display text-2xl leading-tight font-semibold">{{ $session->date->format('d.') }}</span>
                                 <span class="block text-xs text-ink-soft">{{ $session->date->format('m.Y') }}</span>

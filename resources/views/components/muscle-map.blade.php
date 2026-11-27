@@ -87,7 +87,7 @@
                         @foreach (['', $mirror] as $transform)
                             <g {!! $transform !!}>
                                 @foreach ($shapes as $s)
-                                    {!! $shape($s, 'fill="'.$style['fill'].'" fill-opacity="'.$style['opacity'].'" stroke="#fff" stroke-width="0.8"') !!}
+                                    {!! $shape($s, 'fill="'.$style['fill'].'" fill-opacity="'.$style['opacity'].'" stroke="var(--color-surface)" stroke-width="0.8"') !!}
                                 @endforeach
                             </g>
                         @endforeach

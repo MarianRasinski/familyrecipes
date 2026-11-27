@@ -54,7 +54,7 @@
                 $dayKey = $day->date->toDateString();
             @endphp
             <li id="tag-{{ $dayKey }}" @class([
-                    'scroll-mt-24 rounded-3xl border bg-white p-4 sm:p-5',
+                    'scroll-mt-24 rounded-3xl border bg-surface p-4 sm:p-5',
                     'border-accent ring-2 ring-accent/15' => $isToday,
                     'border-line' => ! $isToday,
                 ])>
@@ -64,7 +64,7 @@
                         {{ App\Support\Week::dayName($dayNumber) }}
                         <span class="text-sm font-normal text-ink-soft">{{ $day->date->format('d.m.') }}</span>
                         @if ($isToday)
-                            <span class="ml-1 rounded-full bg-accent px-1.5 py-0.5 text-xs font-semibold text-white">Heute</span>
+                            <span class="ml-1 rounded-full bg-accent px-1.5 py-0.5 text-xs font-semibold text-on-accent">Heute</span>
                         @endif
                     </h2>
 

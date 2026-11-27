@@ -128,7 +128,7 @@
             <div x-show="! selected" class="space-y-3">
                 <label for="exercise-search" class="field-label">Übung suchen</label>
                 <input id="exercise-search" x-ref="search" type="search" x-model="query" class="field" placeholder="z. B. Squat, Plank, Rudern …" autocomplete="off">
-                <ul class="max-h-72 divide-y divide-line overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white" role="listbox" aria-label="Übungen">
+                <ul class="max-h-72 divide-y divide-line overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface" role="listbox" aria-label="Übungen">
                     <template x-for="exercise in filtered" :key="exercise.id">
                         <li>
                             <button type="button" @click="select(exercise)" role="option" :aria-selected="selectedId === exercise.id"

@@ -86,7 +86,7 @@
                             <input id="food-search-{{ $i }}" x-ref="search" type="search" class="field" placeholder="Lebensmittel suchen …" autocomplete="off"
                                    x-model="q" @input.debounce.300ms="search()" @keydown.escape="results = []; editing = false">
                             <div x-cloak x-show="results.length > 0"
-                                 class="absolute left-0 z-10 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-white py-2 text-sm shadow-[0_12px_32px_-12px_rgb(43_36_32/0.25)]">
+                                 class="absolute left-0 z-10 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-surface py-2 text-sm shadow-[0_12px_32px_-12px_rgb(43_36_32/0.25)]">
                                 <template x-for="food in results" :key="food.id">
                                     <button type="button" class="block w-full px-4 py-2 text-left hover:bg-paper" @click="choose(food)">
                                         <span x-text="food.name"></span>

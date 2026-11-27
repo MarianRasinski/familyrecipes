@@ -64,7 +64,7 @@
                     <ul class="space-y-3">
                         @foreach ($workouts as $workout)
                             <li>
-                                <a href="{{ route('workouts.edit', $workout) }}" class="flex items-center gap-4 rounded-3xl border border-line bg-white p-5 transition hover:border-ink-soft">
+                                <a href="{{ route('workouts.edit', $workout) }}" class="flex items-center gap-4 rounded-3xl border border-line bg-surface p-5 transition hover:border-ink-soft">
                                     <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-paper-deep text-2xl" aria-hidden="true">🏋️</span>
                                     <span class="min-w-0 flex-1">
                                         <span class="block font-semibold">{{ $workout->name }}</span>
@@ -92,7 +92,7 @@
                         <h2 id="zuletzt" class="font-display text-xl font-semibold">Zuletzt trainiert</h2>
                         <a href="{{ route('workout-sessions.index') }}" class="text-sm font-medium text-ink-soft hover:text-ink">Protokoll →</a>
                     </div>
-                    <ul class="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
+                    <ul class="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
                         @foreach ($recentSessions as $session)
                             <li>
                                 <a href="{{ route('workout-sessions.show', $session) }}" class="flex items-center gap-3 px-5 py-3 text-sm hover:bg-paper">

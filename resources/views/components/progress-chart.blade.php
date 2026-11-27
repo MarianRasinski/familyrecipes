@@ -50,7 +50,7 @@
     @foreach ($points as $i => $point)
         <g>
             <title>{{ $point['label'] }}: {{ $point['text'] }}</title>
-            <circle cx="{{ round($x($i), 1) }}" cy="{{ round($y($point['value']), 1) }}" r="5" fill="var(--color-herb)" stroke="#fff" stroke-width="2" />
+            <circle cx="{{ round($x($i), 1) }}" cy="{{ round($y($point['value']), 1) }}" r="5" fill="var(--color-herb)" stroke="var(--color-surface)" stroke-width="2" />
             <circle cx="{{ round($x($i), 1) }}" cy="{{ round($y($point['value']), 1) }}" r="14" fill="transparent" />
         </g>
     @endforeach
